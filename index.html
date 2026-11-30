@@ -12,7 +12,7 @@ VOICE: sakin, gece boyunca açık kalan bir ev saati; az renk, bol boşluk
 IDEA: mutfak duvarındaki iyi bir saat + gazete köşesi
 PICTURE: dev saat ve anlık hava; sağda haftalık takvim
 COLOUR and TYPE: sıcak espresso zemin, krem yazı, kayısı ve bal vurgular; Inter Tight ince + Manrope
-LAYOUT: yalnızca yatay ekran; üstte saat | hava, ortada 7 gün, altta geri sayım | söz
+LAYOUT: yalnızca yatay ekran; üstte saat ve yanında küçük anlık hava, ortada 7 gün, altta geri sayım | söz
 */
 /* ====== AYARLAR (kodda buradan değiştirebilirsin) ====== */
 :root{
@@ -46,19 +46,20 @@ body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),ra
 .mute{color:var(--mute)}
 
 /* üst */
-.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3vw;align-items:end}
+.top{display:block}
+.clockrow{display:flex;align-items:center;gap:3.5vw}
 #time{font-weight:200;font-size:clamp(70.2px,17.9vh,202.8px);line-height:.85;letter-spacing:-.045em}
 .date{margin-top:2.2vh;font-size:clamp(14px,2.7vh,26.5px);font-weight:500}
 .date .mute{font-weight:400}
 .sky{display:flex;align-items:center;gap:1.6vw;margin-top:2vh;font-size:clamp(12px,1.6vh,15.6px);color:var(--mute);flex-wrap:wrap}
 .sky svg{width:clamp(20.3px,3.6vh,35.9px);height:clamp(20.3px,3.6vh,35.9px);flex:none}
 .sky b{color:var(--ink);font-weight:500}
-.now{justify-self:end;text-align:right}
-.nowrow{display:flex;align-items:center;justify-content:flex-end;gap:1.5vw}
-.nowrow svg{width:clamp(54.6px,11.7vh,124.8px);height:clamp(54.6px,11.7vh,124.8px);color:var(--ink)}
-#temp{font-weight:200;font-size:clamp(49.9px,11.7vh,132.6px);line-height:.9;letter-spacing:-.04em}
-#desc{font-size:clamp(14px,2.7vh,26.5px);margin-top:1.2vh}
-#wxmeta{font-size:clamp(12px,1.6vh,15.6px);color:var(--mute);margin-top:.6vh}
+.now{padding-left:3vw;border-left:1px solid var(--line)}
+.nowrow{display:flex;align-items:center;gap:.8vw}
+.nowrow svg{width:clamp(30px,6vh,64px);height:clamp(30px,6vh,64px);color:var(--ink)}
+#temp{font-weight:300;font-size:clamp(28px,6vh,64px);line-height:1;letter-spacing:-.03em}
+#desc{font-size:clamp(13px,2.2vh,22px);margin-top:.8vh}
+#wxmeta{font-size:clamp(12px,1.8vh,18px);color:var(--mute);margin-top:.3vh}
 .ic-sun{color:var(--accent)}
 
 /* hafta */
@@ -103,16 +104,16 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
  <header class="home"><span class="em">🏠</span>MÜK</header>
  <div class="main">
   <div class="top">
-    <div>
+    <div class="clockrow">
       <div id="time" class="num">--:--</div>
-      <div class="date"><span id="wd"></span> <span id="dt" class="mute"></span></div>
-      <div class="sky" id="sky"></div>
+      <div class="now">
+        <div class="nowrow"><span id="nowicon"></span><div id="temp" class="num">--°</div></div>
+        <div id="desc">Hava yükleniyor…</div>
+        <div id="wxmeta"></div>
+      </div>
     </div>
-    <div class="now">
-      <div class="nowrow"><span id="nowicon"></span><div id="temp" class="num">--°</div></div>
-      <div id="desc">Hava durumu yükleniyor…</div>
-      <div id="wxmeta"></div>
-    </div>
+    <div class="date"><span id="wd"></span> <span id="dt" class="mute"></span></div>
+    <div class="sky" id="sky"></div>
   </div>
 
   <div id="week"></div>
@@ -254,7 +255,7 @@ function renderWeather(d){
   $('temp').textContent = Math.round(c.temperature_2m) + '°';
   $('desc').textContent = label;
   const dd = d.daily;
-  $('wxmeta').textContent = `${CITY.name} · En yüksek ${Math.round(dd.temperature_2m_max[0])}° · En düşük ${Math.round(dd.temperature_2m_min[0])}° · Hissedilen ${Math.round(c.apparent_temperature)}° · Nem %${c.relative_humidity_2m} · Rüzgâr ${Math.round(c.wind_speed_10m)} km/s`;
+  $('wxmeta').textContent = `Hissedilen ${Math.round(c.apparent_temperature)}°`;
   lastWx = d; renderWeek();
   sunTimes = {rise: String(dd.sunrise[0]).slice(11,16), set: String(dd.sunset[0]).slice(11,16)};
   renderSky(new Date());
