@@ -51,7 +51,8 @@ body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),ra
 #time{font-weight:200;font-size:clamp(70.2px,17.9vh,202.8px);line-height:.85;letter-spacing:-.045em}
 .date{margin-top:2.2vh;font-size:clamp(14px,2.7vh,26.5px);font-weight:500}
 .date .mute{font-weight:400}
-.sky{display:flex;align-items:center;gap:1.6vw;margin-top:2vh;font-size:clamp(12px,1.6vh,15.6px);color:var(--mute);flex-wrap:wrap}
+.sky{display:grid;gap:.6vh;margin-top:1.8vh;font-size:clamp(12px,1.9vh,18px);color:var(--mute)}
+.sky .em{margin-right:.4em}
 .sky svg{width:clamp(20.3px,3.6vh,35.9px);height:clamp(20.3px,3.6vh,35.9px);flex:none}
 .sky b{color:var(--ink);font-weight:500}
 .now{padding-left:2.4vw;border-left:1px solid var(--line);min-width:0}
@@ -300,7 +301,7 @@ async function loadWeather(){
 }
 
 function renderSky(n){
-  $('sky').innerHTML = (sunTimes ? `<span>Gün doğumu <b class="num">${esc(sunTimes.rise)}</b> · Gün batımı <b class="num">${esc(sunTimes.set)}</b></span>` : '');
+  $('sky').innerHTML = (sunTimes ? `<span><span class="em">🌅</span>Gün doğumu <b class="num">${esc(sunTimes.rise)}</b></span><span><span class="em">🌇</span>Gün batımı <b class="num">${esc(sunTimes.set)}</b></span>` : '');
 }
 
 /* ---------- geri sayım ---------- */
