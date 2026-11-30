@@ -1,4 +1,4 @@
-name: Piyasa verisi (Euro, çeyrek altın)
+name: Piyasa verisi (Euro, Dolar, çeyrek altın)
 
 on:
   schedule:
@@ -29,6 +29,7 @@ jobs:
               return float(s)
           out = {
               'eur': num(d['EUR']['Selling']), 'eurCh': num(d['EUR'].get('Change', 0)),
+              'usd': num(d['USD']['Selling']), 'usdCh': num(d['USD'].get('Change', 0)),
               'gold': num(d['CEYREKALTIN']['Selling']), 'goldCh': num(d['CEYREKALTIN'].get('Change', 0)),
               'updated': d.get('Update_Date')
           }

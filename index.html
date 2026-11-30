@@ -25,7 +25,10 @@ body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),ra
 #wrap{height:100%;padding:3vh 3.5vw 4vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.46fr);grid-template-rows:auto minmax(0,1fr);column-gap:3vw;row-gap:2.2vh;transition:transform 3s ease}
 .home{grid-column:1/-1;display:flex;align-items:center;gap:.5em;font-weight:600;font-size:clamp(16px,2.8vh,28px);letter-spacing:.08em;color:var(--gold)}
 .home .em{letter-spacing:0;font-size:1.1em}
-.main{display:grid;grid-template-rows:auto auto auto;align-content:space-between;gap:3vh;min-height:0}
+.home .sep{color:var(--mute);font-weight:300;margin:0 .2em;letter-spacing:0}
+.home .fam{letter-spacing:.01em;font-weight:500;color:var(--ink)}
+.main{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:3vh;min-height:0}
+.bottom{align-self:end}
 .cal{border-left:1px solid var(--line);padding-left:2.6vw;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 #cal{display:grid;grid-template-rows:repeat(7,auto);flex:1;align-content:space-between}
 .cd{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:1vw;padding:1.3vh 0;border-top:1px solid var(--line);align-items:baseline}
@@ -47,7 +50,7 @@ body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),ra
 
 /* üst */
 .top{display:block}
-.clockrow{display:flex;align-items:center;gap:2.4vw}
+.clockrow{display:flex;align-items:flex-end;gap:2.4vw}
 #time{font-weight:200;font-size:clamp(70.2px,17.9vh,202.8px);line-height:.85;letter-spacing:-.045em}
 .date{margin-top:2.2vh;font-size:clamp(14px,2.7vh,26.5px);font-weight:500}
 .date .mute{font-weight:400}
@@ -55,16 +58,16 @@ body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),ra
 .sky .em{margin-right:.4em}
 .sky svg{width:clamp(20.3px,3.6vh,35.9px);height:clamp(20.3px,3.6vh,35.9px);flex:none}
 .sky b{color:var(--ink);font-weight:500}
-.now{padding-left:2.4vw;border-left:1px solid var(--line);min-width:0}
+.now{padding-left:2.4vw;border-left:1px solid var(--line);min-width:0;padding-top:.6vh;margin-bottom:.9vh}
 .nowrow{display:flex;align-items:center;gap:.9vw;white-space:nowrap}
 .nowrow svg{width:clamp(26px,5vh,54px);height:clamp(26px,5vh,54px);color:var(--ink)}
 #temp{font-weight:300;font-size:clamp(26px,5vh,54px);line-height:1;letter-spacing:-.03em}
 #desc{font-size:clamp(12px,2.1vh,21px)}
 #wxmeta{font-size:clamp(12px,2.1vh,21px);color:var(--mute)}
 #wxmeta::before{content:"·";margin-right:.6em}
-#rain1h{white-space:nowrap;margin-top:1vh;font-size:clamp(12px,1.9vh,19px);color:var(--rain)}
+#rain1h{white-space:nowrap;margin-top:1.2vh;line-height:1;font-size:clamp(12px,1.9vh,19px);color:var(--rain)}
 .row2{display:flex;justify-content:space-between;align-items:flex-end;gap:3vw;margin-top:.4vh}
-.fx{display:grid;gap:.8vh;padding-bottom:.2vh}
+.fx{display:grid;gap:.5vh;padding-bottom:.2vh}
 .fxrow{display:flex;align-items:baseline;gap:.7em;white-space:nowrap}
 .fxl{font-size:clamp(12px,1.7vh,17px);color:var(--mute);min-width:6.6em}
 .fxrow .num{font-size:clamp(15px,2.5vh,25px);font-weight:500;min-width:5.6em;text-align:right}
@@ -74,29 +77,30 @@ body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),ra
 
 /* hafta */
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.day{padding:1.2vh .5vw;text-align:center;display:grid;justify-items:center;align-content:start;gap:.5vh}
+.day{padding:.7vh .4vw;text-align:center;display:grid;justify-items:center;align-content:start;gap:.2vh}
 .day+.day{border-left:1px solid var(--line)}
-.day .dn{font-size:clamp(12px,1.5vh,15px);color:var(--mute);font-weight:600}
+.day .dn{font-size:12px;color:var(--mute);font-weight:600}
 .day.today .dn{color:var(--accent)}
 .day .dn span{font-weight:400}
-.day svg{width:clamp(20px,3.8vh,38px);height:clamp(20px,3.8vh,38px)}
-.day .hl{font-size:clamp(12px,1.8vh,17px)}
+.day .wr{display:flex;align-items:center;gap:.35em}
+.day svg{width:clamp(16px,2.6vh,26px);height:clamp(16px,2.6vh,26px)}
+.day .hl{font-size:clamp(12px,1.6vh,15px)}
 .day .hl span{color:var(--mute)}
-.day .rp{font-size:12px;color:var(--rain);min-height:1.3em}
+.day .rp{font-size:11px;color:var(--rain);min-height:1.2em}
 
 /* alt */
-.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0;min-height:0}
+.bottom{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;min-height:0}
 .bottom>section{padding:0 2.6vw;min-height:0;overflow:hidden}
 .bottom>section:first-child{padding-left:0}
 .bottom>section:last-child{padding-right:0}
 .bottom>section+section{border-left:1px solid var(--line)}
 h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bottom:1.8vh}
-.trips{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:2.2vw;row-gap:2vh;align-items:center}
-.trip-n{font-size:clamp(14px,2.6vh,26px);font-weight:600;line-height:1.15;white-space:nowrap}
+.trips{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:2.2vw;row-gap:1.3vh;align-items:center}
+.trip-n{font-size:clamp(14px,2.3vh,23px);font-weight:600;line-height:1.15;white-space:nowrap}
 .trip-n .em{margin-right:.35em}
 .trip-n small{display:block;font-size:clamp(12px,1.6vh,16px);color:var(--mute);font-weight:400;margin-top:.2em}
 .trip-d{display:flex;align-items:baseline;gap:.4em;white-space:nowrap}
-.trip-d b{font-family:"Inter Tight",Manrope,sans-serif;font-weight:300;font-size:clamp(28px,6vh,70px);line-height:.9;color:var(--accent);letter-spacing:-.03em;min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+.trip-d b{font-family:"Inter Tight",Manrope,sans-serif;font-weight:300;font-size:clamp(24px,4.6vh,54px);line-height:.9;color:var(--accent);letter-spacing:-.03em;min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
 .trip-d span{font-size:clamp(12px,1.7vh,17px);color:var(--mute)}
 .fade{transition:opacity 1.2s ease}
 .fade.out{opacity:0}
@@ -111,7 +115,7 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
 </head>
 <body>
 <div id="wrap">
- <header class="home"><span class="em">🏠</span>MÜK</header>
+ <header class="home"><span class="em">🏠</span>MÜK<span class="sep">|</span><span class="fam">Merve ❤️ Umur ❤️ Kerem</span></header>
  <div class="main">
   <div class="top">
     <div class="clockrow">
@@ -128,6 +132,7 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
       </div>
       <div class="fx">
         <div class="fxrow"><span class="fxl">€ Euro</span><span id="eur" class="num">—</span><span id="eurch" class="ch"></span></div>
+        <div class="fxrow"><span class="fxl">$ Dolar</span><span id="usd" class="num">—</span><span id="usdch" class="ch"></span></div>
         <div class="fxrow"><span class="fxl">Çeyrek altın</span><span id="gold" class="num">—</span><span id="goldch" class="ch"></span></div>
       </div>
     </div>
@@ -137,7 +142,7 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
 
   <div class="bottom">
     <section>
-      <h2>Seyahate kalan</h2>
+      <h2>Geri sayım</h2>
       <div id="trips" class="trips"></div>
     </section>
     <section>
@@ -158,7 +163,10 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
 {
 /* ====== AYARLAR ====== */
 const CITY = {name:'İstanbul', lat:41.0082, lon:28.9784, tz:'Europe/Istanbul'};
+// her: 'yil' olanlar her yıl tekrar eder (yıl kısmı önemsiz)
 const TRIPS = [
+  {name:'Umur’un doğum günü', emoji:'🎂', date:'2026-12-19', her:'yil'},
+  {name:'Yılbaşı', emoji:'🎄', date:'2026-12-31', her:'yil'},
   {name:'Sevilla', emoji:'💃', date:'2027-02-20'},
   {name:'Bologna', emoji:'🍝', date:'2027-03-15'}
 ];
@@ -246,8 +254,8 @@ function renderWeek(){
     let w = '';
     if (wi >= 0){
       const p = dd.precipitation_probability_max[wi];
-      w = `${icon(wx(dd.weather_code[wi])[1], false)}
-        <div class="hl num">${Math.round(dd.temperature_2m_max[wi])}° <span>${Math.round(dd.temperature_2m_min[wi])}°</span></div>
+      w = `<div class="wr">${icon(wx(dd.weather_code[wi])[1], false)}
+        <div class="hl num">${Math.round(dd.temperature_2m_max[wi])}° <span>${Math.round(dd.temperature_2m_min[wi])}°</span></div></div>
         <div class="rp num">${p >= 20 ? '%' + p + ' yağış' : ''}</div>`;
     }
     return `<div class="day${i===0?' today':''}"><div class="dn">${esc(dn)} <span class="num">${dt.getDate()}</span></div>${w}</div>`;
@@ -307,15 +315,19 @@ function renderSky(n){
 /* ---------- geri sayım ---------- */
 function renderTrips(n){
   const today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-  const html = TRIPS.map(t => {
-    const [y,m,d] = t.date.split('-').map(Number), td = new Date(y, m-1, d);
-    const days = Math.round((td - today) / 864e5);
-    if (days < 0) return '';
+  const list = TRIPS.map(t => {
+    const [y,m,d] = t.date.split('-').map(Number);
+    let td = new Date(y, m-1, d);
+    if (t.her === 'yil'){ td = new Date(today.getFullYear(), m-1, d); if (td < today) td = new Date(today.getFullYear()+1, m-1, d); }
+    return {...t, td, days: Math.round((td - today) / 864e5)};
+  }).filter(t => t.days >= 0).sort((a,b) => a.days - b.days);
+  const html = list.map(t => {
+    const {td, days} = t;
     const when = td.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
     return `<div class="trip-n"><span class="em">${esc(t.emoji||'')}</span>${esc(t.name)}<small>${esc(when)}</small></div>
-      <div class="trip-d">${days === 0 ? '<b>✈</b><span>bugün!</span>' : `<b>${days}</b><span>gün</span>`}</div>`;
+      <div class="trip-d">${days === 0 ? '<b>🎉</b><span>bugün!</span>' : `<b>${days}</b><span>gün</span>`}</div>`;
   }).join('');
-  $('trips').innerHTML = html || '<p class="mute">Yaklaşan seyahat yok</p>';
+  $('trips').innerHTML = html || '<p class="mute">Yaklaşan bir şey yok</p>';
 }
 
 /* ---------- günün sözü ---------- */
@@ -336,6 +348,7 @@ function setCh(id, ch){
 function renderFx(f){
   if (!f) return;
   if (f.eur != null){ $('eur').textContent = trNum(f.eur, 2) + ' ₺'; setCh('eurch', f.eurCh); }
+  if (f.usd != null){ $('usd').textContent = trNum(f.usd, 2) + ' ₺'; setCh('usdch', f.usdCh); }
   if (f.gold != null){ $('gold').textContent = trNum(f.gold, 0) + ' ₺'; setCh('goldch', f.goldCh); }
 }
 async function loadFx(){
@@ -343,10 +356,10 @@ async function loadFx(){
   // GitHub Action yarım saatte bir Truncgil'den çekip 'veri' dalına yazıyor
   try{
     const j = await (await fetch('https://raw.githubusercontent.com/cendix/ev-panosu/veri/fx.json?t=' + Date.now())).json();
-    f = {eur:j.eur, eurCh:j.eurCh, gold:j.gold, goldCh:j.goldCh};
+    f = {eur:j.eur, eurCh:j.eurCh, usd:j.usd, usdCh:j.usdCh, gold:j.gold, goldCh:j.goldCh};
   }catch(e){}
   if (f.eur == null){   // yedek: yalnızca Euro
-    try{ const j = await (await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json')).json(); f.eur = j.eur.try; }catch(e){}
+    try{ const j = await (await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json')).json(); f.eur = j.eur.try; f.usd = j.eur.try / j.eur.usd; }catch(e){}
   }
   if (f.eur != null || f.gold != null){ store.set('fx', f); renderFx(f); }
   else renderFx(store.get('fx'));
