@@ -47,32 +47,41 @@ body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),ra
 
 /* üst */
 .top{display:block}
-.clockrow{display:flex;align-items:center;gap:3.5vw}
+.clockrow{display:flex;align-items:center;gap:2.4vw}
 #time{font-weight:200;font-size:clamp(70.2px,17.9vh,202.8px);line-height:.85;letter-spacing:-.045em}
 .date{margin-top:2.2vh;font-size:clamp(14px,2.7vh,26.5px);font-weight:500}
 .date .mute{font-weight:400}
 .sky{display:flex;align-items:center;gap:1.6vw;margin-top:2vh;font-size:clamp(12px,1.6vh,15.6px);color:var(--mute);flex-wrap:wrap}
 .sky svg{width:clamp(20.3px,3.6vh,35.9px);height:clamp(20.3px,3.6vh,35.9px);flex:none}
 .sky b{color:var(--ink);font-weight:500}
-.now{padding-left:3vw;border-left:1px solid var(--line)}
-.nowrow{display:flex;align-items:center;gap:.8vw}
-.nowrow svg{width:clamp(30px,6vh,64px);height:clamp(30px,6vh,64px);color:var(--ink)}
-#temp{font-weight:300;font-size:clamp(28px,6vh,64px);line-height:1;letter-spacing:-.03em}
-#desc{font-size:clamp(13px,2.2vh,22px);margin-top:.8vh}
-#wxmeta{font-size:clamp(12px,1.8vh,18px);color:var(--mute);margin-top:.3vh}
+.now{padding-left:2.4vw;border-left:1px solid var(--line);min-width:0}
+.nowrow{display:flex;align-items:center;gap:.9vw;white-space:nowrap}
+.nowrow svg{width:clamp(26px,5vh,54px);height:clamp(26px,5vh,54px);color:var(--ink)}
+#temp{font-weight:300;font-size:clamp(26px,5vh,54px);line-height:1;letter-spacing:-.03em}
+#desc{font-size:clamp(12px,2.1vh,21px)}
+#wxmeta{font-size:clamp(12px,2.1vh,21px);color:var(--mute)}
+#wxmeta::before{content:"·";margin-right:.6em}
+#rain1h{white-space:nowrap;margin-top:1vh;font-size:clamp(12px,1.9vh,19px);color:var(--rain)}
+.row2{display:flex;justify-content:space-between;align-items:flex-end;gap:3vw;margin-top:.4vh}
+.fx{display:grid;gap:.8vh;padding-bottom:.2vh}
+.fxrow{display:flex;align-items:baseline;gap:.7em;white-space:nowrap}
+.fxl{font-size:clamp(12px,1.7vh,17px);color:var(--mute);min-width:6.6em}
+.fxrow .num{font-size:clamp(15px,2.5vh,25px);font-weight:500;min-width:5.6em;text-align:right}
+.ch{font-size:clamp(12px,1.6vh,16px)}
+.ch.up{color:var(--accent)}.ch.dn{color:var(--rain)}
 .ic-sun{color:var(--accent)}
 
 /* hafta */
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.day{padding:1.6vh .7vw;text-align:center;display:grid;justify-items:center;align-content:start;gap:.5vh}
+.day{padding:1.2vh .5vw;text-align:center;display:grid;justify-items:center;align-content:start;gap:.5vh}
 .day+.day{border-left:1px solid var(--line)}
-.day .dn{font-size:clamp(12px,1.7vh,16.4px);color:var(--mute);font-weight:600}
+.day .dn{font-size:clamp(12px,1.5vh,15px);color:var(--mute);font-weight:600}
 .day.today .dn{color:var(--accent)}
 .day .dn span{font-weight:400}
-.day svg{width:clamp(23.4px,5.1vh,49.9px);height:clamp(23.4px,5.1vh,49.9px)}
-.day .hl{font-size:clamp(12px,2.2vh,21.1px)}
+.day svg{width:clamp(20px,3.8vh,38px);height:clamp(20px,3.8vh,38px)}
+.day .hl{font-size:clamp(12px,1.8vh,17px)}
 .day .hl span{color:var(--mute)}
-.day .rp{font-size:clamp(12px,1.4vh,13.3px);color:var(--rain);min-height:1.3em}
+.day .rp{font-size:12px;color:var(--rain);min-height:1.3em}
 
 /* alt */
 .bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0;min-height:0}
@@ -107,13 +116,20 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
     <div class="clockrow">
       <div id="time" class="num">--:--</div>
       <div class="now">
-        <div class="nowrow"><span id="nowicon"></span><div id="temp" class="num">--°</div></div>
-        <div id="desc">Hava yükleniyor…</div>
-        <div id="wxmeta"></div>
+        <div class="nowrow"><span id="nowicon"></span><span id="temp" class="num">--°</span><span id="desc">Hava yükleniyor…</span><span id="wxmeta"></span></div>
+        <div id="rain1h"></div>
       </div>
     </div>
-    <div class="date"><span id="wd"></span> <span id="dt" class="mute"></span></div>
-    <div class="sky" id="sky"></div>
+    <div class="row2">
+      <div>
+        <div class="date"><span id="wd"></span> <span id="dt" class="mute"></span></div>
+        <div class="sky" id="sky"></div>
+      </div>
+      <div class="fx">
+        <div class="fxrow"><span class="fxl">€ Euro</span><span id="eur" class="num">—</span><span id="eurch" class="ch"></span></div>
+        <div class="fxrow"><span class="fxl">Çeyrek altın</span><span id="gold" class="num">—</span><span id="goldch" class="ch"></span></div>
+      </div>
+    </div>
   </div>
 
   <div id="week"></div>
@@ -256,6 +272,14 @@ function renderWeather(d){
   $('desc').textContent = label;
   const dd = d.daily;
   $('wxmeta').textContent = `Hissedilen ${Math.round(c.apparent_temperature)}°`;
+  const h = d.hourly;
+  if (h && h.time){
+    const n = new Date(), key = ymd(n) + 'T' + pad(n.getHours()) + ':00', i = h.time.indexOf(key);
+    if (i >= 0){
+      const p = Math.max(h.precipitation_probability[i] || 0, h.precipitation_probability[i+1] || 0);
+      $('rain1h').textContent = p >= 10 ? `☔ 1 saat içinde %${p} yağış ihtimali` : '1 saat içinde yağış beklenmiyor';
+    }
+  }
   lastWx = d; renderWeek();
   sunTimes = {rise: String(dd.sunrise[0]).slice(11,16), set: String(dd.sunset[0]).slice(11,16)};
   renderSky(new Date());
@@ -263,6 +287,7 @@ function renderWeather(d){
 async function loadWeather(){
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${CITY.lat}&longitude=${CITY.lon}`
     + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day'
+    + '&hourly=precipitation_probability'
     + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset'
     + `&timezone=${encodeURIComponent(CITY.tz)}&forecast_days=7`;
   try{
@@ -300,6 +325,32 @@ function showQuote(n){
   $('qby').textContent = q[1] + ' · ' + q[2];
 }
 
+/* ---------- euro ve çeyrek altın ---------- */
+const trNum = (v, dig) => Number(v).toLocaleString('tr-TR',{minimumFractionDigits:dig, maximumFractionDigits:dig});
+function setCh(id, ch){
+  const el = $(id); if (ch == null || isNaN(ch)){ el.textContent = ''; return; }
+  el.className = 'ch ' + (ch > 0 ? 'up' : ch < 0 ? 'dn' : '');
+  el.textContent = (ch > 0 ? '▲' : ch < 0 ? '▼' : '') + ' %' + trNum(Math.abs(ch), 2);
+}
+function renderFx(f){
+  if (!f) return;
+  if (f.eur != null){ $('eur').textContent = trNum(f.eur, 2) + ' ₺'; setCh('eurch', f.eurCh); }
+  if (f.gold != null){ $('gold').textContent = trNum(f.gold, 0) + ' ₺'; setCh('goldch', f.goldCh); }
+}
+async function loadFx(){
+  let f = {};
+  try{
+    const j = await (await fetch('https://finans.truncgil.com/v4/today.json')).json();
+    if (j.EUR) { f.eur = +j.EUR.Selling; f.eurCh = +j.EUR.Change; }
+    if (j.CEYREKALTIN) { f.gold = +j.CEYREKALTIN.Selling; f.goldCh = +j.CEYREKALTIN.Change; }
+  }catch(e){}
+  if (f.eur == null){
+    try{ const j = await (await fetch('https://api.frankfurter.app/latest?from=EUR&to=TRY')).json(); f.eur = j.rates.TRY; }catch(e){}
+  }
+  if (f.eur != null || f.gold != null){ store.set('fx', f); renderFx(f); }
+  else renderFx(store.get('fx'));
+}
+
 /* ---------- gece loş modu ---------- */
 let boostUntil = 0;
 function updateDim(n){
@@ -333,13 +384,14 @@ function tick(){
   if (n.getMinutes() !== lastMin){
     lastMin = n.getMinutes(); minCount++;
     updateDim(n);
-    if (minCount % 30 === 0) loadWeather();
+    if (minCount % 30 === 0){ loadWeather(); loadFx(); }
     if (n.getHours() === 4 && n.getMinutes() === 0 && minCount > 60) location.reload(); // günde bir tazelenir
   }
 }
 renderWeather(store.get('wx'));
 tick();
 loadWeather();
+loadFx();
 setInterval(tick, 1000);
 }
 </script>
