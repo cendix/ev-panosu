@@ -12,7 +12,7 @@ VOICE: sakin, gece boyunca açık kalan bir ev saati; az renk, bol boşluk
 IDEA: mutfak duvarındaki iyi bir saat + gazete köşesi
 PICTURE: dev saat ve anlık hava; altında haftalık şerit
 COLOUR and TYPE: koyu grafit zemin, kırık beyaz yazı, tek sıcak vurgu (kayısı); Inter Tight ince + Manrope
-LAYOUT: yalnızca yatay ekran; üstte saat | hava, ortada 7 gün, altta geri sayım | söz | tarihte bugün
+LAYOUT: yalnızca yatay ekran; üstte saat | hava, ortada 7 gün, altta geri sayım | söz
 */
 /* ====== AYARLAR (kodda buradan değiştirebilirsin) ====== */
 :root{
@@ -22,60 +22,58 @@ LAYOUT: yalnızca yatay ekran; üstte saat | hava, ortada 7 gün, altta geri say
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;cursor:default;user-select:none}
-#wrap{height:100%;padding:4vh 4vw;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:3.6vh;transition:transform 3s ease}
+#wrap{height:100%;padding:4vh 5vw;display:grid;grid-template-rows:auto auto auto;align-content:space-between;gap:3vh;transition:transform 3s ease}
 .num{font-family:"Inter Tight",Manrope,sans-serif;font-variant-numeric:tabular-nums}
 .mute{color:var(--mute)}
 
 /* üst */
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4vw;align-items:end}
-#time{font-weight:200;font-size:clamp(90px,23vh,260px);line-height:.85;letter-spacing:-.045em}
-.date{margin-top:2.2vh;font-size:clamp(18px,3.4vh,34px);font-weight:500}
+#time{font-weight:200;font-size:clamp(70.2px,17.9vh,202.8px);line-height:.85;letter-spacing:-.045em}
+.date{margin-top:2.2vh;font-size:clamp(14px,2.7vh,26.5px);font-weight:500}
 .date .mute{font-weight:400}
-.sky{display:flex;align-items:center;gap:1.6vw;margin-top:2vh;font-size:clamp(13px,2.1vh,20px);color:var(--mute);flex-wrap:wrap}
-.sky svg{width:clamp(26px,4.6vh,46px);height:clamp(26px,4.6vh,46px);flex:none}
+.sky{display:flex;align-items:center;gap:1.6vw;margin-top:2vh;font-size:clamp(12px,1.6vh,15.6px);color:var(--mute);flex-wrap:wrap}
+.sky svg{width:clamp(20.3px,3.6vh,35.9px);height:clamp(20.3px,3.6vh,35.9px);flex:none}
 .sky b{color:var(--ink);font-weight:500}
 .now{justify-self:end;text-align:right}
 .nowrow{display:flex;align-items:center;justify-content:flex-end;gap:1.5vw}
-.nowrow svg{width:clamp(70px,15vh,160px);height:clamp(70px,15vh,160px);color:var(--ink)}
-#temp{font-weight:200;font-size:clamp(64px,15vh,170px);line-height:.9;letter-spacing:-.04em}
-#desc{font-size:clamp(18px,3.4vh,34px);margin-top:1.2vh}
-#wxmeta{font-size:clamp(13px,2.1vh,20px);color:var(--mute);margin-top:.6vh}
+.nowrow svg{width:clamp(54.6px,11.7vh,124.8px);height:clamp(54.6px,11.7vh,124.8px);color:var(--ink)}
+#temp{font-weight:200;font-size:clamp(49.9px,11.7vh,132.6px);line-height:.9;letter-spacing:-.04em}
+#desc{font-size:clamp(14px,2.7vh,26.5px);margin-top:1.2vh}
+#wxmeta{font-size:clamp(12px,1.6vh,15.6px);color:var(--mute);margin-top:.6vh}
 .ic-sun{color:var(--accent)}
 
 /* hafta */
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .day{padding:1.8vh .6vw;text-align:center;display:grid;justify-items:center;gap:.6vh}
 .day+.day{border-left:1px solid var(--line)}
-.day .dn{font-size:clamp(13px,2.2vh,21px);color:var(--mute);font-weight:600}
+.day .dn{font-size:clamp(12px,1.7vh,16.4px);color:var(--mute);font-weight:600}
 .day.today .dn{color:var(--accent)}
-.day svg{width:clamp(30px,6.5vh,64px);height:clamp(30px,6.5vh,64px)}
-.day .hl{font-size:clamp(15px,2.8vh,27px)}
+.day svg{width:clamp(23.4px,5.1vh,49.9px);height:clamp(23.4px,5.1vh,49.9px)}
+.day .hl{font-size:clamp(12px,2.2vh,21.1px)}
 .day .hl span{color:var(--mute)}
-.day .rp{font-size:clamp(11px,1.8vh,17px);color:#8fc3ec;min-height:1.3em}
+.day .rp{font-size:clamp(12px,1.4vh,13.3px);color:#8fc3ec;min-height:1.3em}
 
 /* alt */
-.bottom{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1.3fr);gap:0;min-height:0}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0;min-height:0}
 .bottom>section{padding:0 2.6vw;min-height:0;overflow:hidden}
 .bottom>section:first-child{padding-left:0}
 .bottom>section:last-child{padding-right:0}
 .bottom>section+section{border-left:1px solid var(--line)}
-h2{font-size:clamp(12px,1.9vh,18px);font-weight:600;color:var(--mute);margin-bottom:1.8vh}
-.trip{display:flex;align-items:baseline;gap:1vw;margin-bottom:2.2vh}
-.trip .d{font-family:"Inter Tight",Manrope,sans-serif;font-weight:300;font-size:clamp(34px,7.5vh,92px);line-height:.9;color:var(--accent);letter-spacing:-.03em;min-width:2.1ch}
-.trip .n{font-size:clamp(17px,3vh,30px);font-weight:600;line-height:1.15}
-.trip .s{white-space:nowrap;font-size:clamp(12px,1.9vh,18px);color:var(--mute);font-weight:400}
+h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bottom:1.8vh}
+.trips{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:2.2vw;row-gap:2vh;align-items:center}
+.trip-n{font-size:clamp(14px,2.6vh,26px);font-weight:600;line-height:1.15;white-space:nowrap}
+.trip-n .em{margin-right:.35em}
+.trip-n small{display:block;font-size:clamp(12px,1.6vh,16px);color:var(--mute);font-weight:400;margin-top:.2em}
+.trip-d{display:flex;align-items:baseline;gap:.4em;white-space:nowrap}
+.trip-d b{font-family:"Inter Tight",Manrope,sans-serif;font-weight:300;font-size:clamp(28px,6vh,70px);line-height:.9;color:var(--accent);letter-spacing:-.03em;min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
+.trip-d span{font-size:clamp(12px,1.7vh,17px);color:var(--mute)}
 .fade{transition:opacity 1.2s ease}
 .fade.out{opacity:0}
-#quote{font-size:clamp(18px,3.5vh,34px);line-height:1.3;font-weight:500;text-wrap:balance}
-#qby{margin-top:1.6vh;color:var(--mute);font-size:clamp(13px,2.1vh,20px)}
-.ev{margin-bottom:2vh}
-.ev .y{font-family:"Inter Tight",Manrope,sans-serif;font-weight:300;font-size:clamp(30px,6vh,64px);line-height:1;color:var(--accent)}
-.ev .t{font-size:clamp(16px,3vh,28px);line-height:1.3;margin-top:1vh;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-#hsrc{font-size:12px;color:var(--mute)}
+#quote{font-size:clamp(14px,2.7vh,26.5px);line-height:1.3;font-weight:500;text-wrap:balance}
+#qby{margin-top:1.6vh;color:var(--mute);font-size:clamp(12px,1.6vh,15.6px)}
 
 /* gece */
 #dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 4s ease}
-#status{position:fixed;right:1.4vw;bottom:1.2vh;font-size:11px;color:var(--mute);opacity:.6}
 
 @media (prefers-reduced-motion:reduce){#wrap,.fade,#dim{transition:none}}
 </style>
@@ -100,34 +98,27 @@ h2{font-size:clamp(12px,1.9vh,18px);font-weight:600;color:var(--mute);margin-bot
   <div class="bottom">
     <section>
       <h2>Seyahate kalan</h2>
-      <div id="trips"></div>
+      <div id="trips" class="trips"></div>
     </section>
     <section>
       <h2>Günün sözü</h2>
       <div id="qbox" class="fade"><p id="quote"></p><p id="qby"></p></div>
     </section>
-    <section>
-      <h2>Tarihte bugün</h2>
-      <div id="hist" class="fade"></div>
-      <div id="hsrc"></div>
-    </section>
   </div>
 </div>
 <div id="dim"></div>
-<div id="status"></div>
 
 <script>
 {
 /* ====== AYARLAR ====== */
 const CITY = {name:'İstanbul', lat:41.0082, lon:28.9784, tz:'Europe/Istanbul'};
 const TRIPS = [
-  {name:'Sevilla', date:'2027-02-20'},
-  {name:'Bologna', date:'2027-03-15'}
+  {name:'Sevilla', emoji:'💃', date:'2027-02-20'},
+  {name:'Bologna', emoji:'🍝', date:'2027-03-15'}
 ];
 const DIM_START = 23, DIM_END = 7;   // bu saatler arasında ekran loşlaşır
 const DIM_LEVEL = 0.68;               // 0 = hiç, 1 = tamamen karanlık
 const QUOTE_MIN = 10;                 // söz kaç dakikada bir değişsin
-const HIST_MIN = 3;                   // tarihte bugün kaç dakikada bir değişsin
 
 const QUOTES = [
   ['Dün akıllıydım, dünyayı değiştirmek istedim. Bugün bilgeyim, kendimi değiştiriyorum.','Mevlânâ'],
@@ -236,10 +227,8 @@ async function loadWeather(){
     const r = await fetch(url); if (!r.ok) throw new Error(r.status);
     const d = await r.json();
     store.set('wx', d); renderWeather(d);
-    $('status').textContent = 'Hava: ' + new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
   }catch(e){
     renderWeather(store.get('wx'));
-    $('status').textContent = 'Bağlantı yok, son kayıtlı hava gösteriliyor';
   }
 }
 
@@ -270,8 +259,8 @@ function renderTrips(n){
     const days = Math.round((td - today) / 864e5);
     if (days < 0) return '';
     const when = td.toLocaleDateString('tr-TR',{day:'numeric',month:'long'});
-    return `<div class="trip"><div class="d num">${days === 0 ? '✈' : days}</div><div><div class="n">${esc(t.name)}</div>
-      <div class="s">${days === 0 ? 'Bugün! İyi yolculuklar' : days === 1 ? 'Yarın · ' + esc(when) : 'gün · ' + esc(when)}</div></div></div>`;
+    return `<div class="trip-n"><span class="em">${esc(t.emoji||'')}</span>${esc(t.name)}<small>${esc(when)}</small></div>
+      <div class="trip-d">${days === 0 ? '<b>✈</b><span>bugün!</span>' : `<b>${days}</b><span>gün</span>`}</div>`;
   }).join('');
   $('trips').innerHTML = html || '<p class="mute">Yaklaşan seyahat yok</p>';
 }
@@ -282,57 +271,6 @@ function showQuote(first){
   const box = $('qbox'), set = () => { $('quote').textContent = '“' + QUOTES[qi][0] + '”'; $('qby').textContent = QUOTES[qi][1]; box.classList.remove('out'); };
   if (first) return set();
   box.classList.add('out'); setTimeout(() => { qi = (qi + 1) % QUOTES.length; set(); }, 1300);
-}
-
-/* ---------- tarihte bugün ---------- */
-const AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-let events = [], hi = 0;
-function clean(s){
-  s = s.replace(/<ref[^>]*\/>/g,'').replace(/<ref[\s\S]*?<\/ref>/g,'');
-  for (let i=0;i<3;i++) s = s.replace(/\{\{[^{}]*\}\}/g,'');
-  return s.replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/\[https?:\S+\s([^\]]*)\]/g,'$1')
-          .replace(/'{2,}/g,'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
-}
-async function loadHistory(n){
-  const title = `${n.getDate()} ${AYLAR[n.getMonth()]}`;
-  const cacheKey = 'hist-' + title;
-  const cached = store.get(cacheKey);
-  if (cached && cached.length){ events = cached; hi = 0; $('hsrc').textContent = 'Kaynak: Vikipedi'; return showHist(true); }
-  try{
-    const r = await fetch(`https://tr.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&prop=wikitext&format=json&formatversion=2&origin=*`);
-    const j = await r.json(), wt = (j.parse && j.parse.wikitext) || '';
-    const start = wt.search(/==\s*Olaylar\s*==/);
-    if (start < 0) throw new Error('no section');
-    const rest = wt.slice(start + 5), end = rest.search(/\n==[^=]/);
-    const sec = end < 0 ? rest : rest.slice(0, end);
-    events = sec.split('\n').filter(l => /^\*/.test(l)).map(l => {
-      const m = clean(l).match(/^\*+\s*(\d{1,4})\s*[-–—:]\s*(.+)$/);
-      return m ? {y:m[1], t:m[2]} : null;
-    }).filter(e => e && e.t.length > 15 && e.t.length < 300);
-    if (!events.length) throw new Error('empty');
-    events.sort(() => Math.random() - .5);
-    store.set(cacheKey, events);
-    $('hsrc').textContent = 'Kaynak: Vikipedi';
-  }catch(e){
-    try{
-      const r = await fetch(`https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/selected/${pad(n.getMonth()+1)}/${pad(n.getDate())}`);
-      const j = await r.json();
-      events = (j.selected || []).map(x => ({y:String(x.year), t:x.text}));
-      $('hsrc').textContent = 'Kaynak: Vikipedi (İngilizce)';
-    }catch(e2){ events = []; $('hsrc').textContent = ''; }
-  }
-  hi = 0; showHist(true);
-}
-function showHist(first){
-  const box = $('hist');
-  const set = () => {
-    if (!events.length){ box.innerHTML = '<p class="mute">Şu an yüklenemedi</p>'; box.classList.remove('out'); return; }
-    const pick = [events[hi % events.length]];
-    box.innerHTML = pick.map(e => `<div class="ev"><div class="y num">${esc(e.y)}</div><div class="t">${esc(e.t)}</div></div>`).join('');
-    box.classList.remove('out');
-  };
-  if (first) return set();
-  box.classList.add('out'); setTimeout(() => { hi = (hi + 1) % Math.max(events.length,1); set(); }, 1300);
 }
 
 /* ---------- gece loş modu ---------- */
@@ -363,13 +301,12 @@ function tick(){
     lastDay = n.getDate();
     $('wd').textContent = n.toLocaleDateString('tr-TR',{weekday:'long'});
     $('dt').textContent = n.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
-    renderTrips(n); renderSky(n); loadHistory(n);
+    renderTrips(n); renderSky(n);
   }
   if (n.getMinutes() !== lastMin){
     lastMin = n.getMinutes(); minCount++;
     updateDim(n);
     if (minCount > 1 && minCount % QUOTE_MIN === 0) showQuote(false);
-    if (minCount > 1 && minCount % HIST_MIN === 0) showHist(false);
     if (minCount % 30 === 0) loadWeather();
     if (n.getHours() === 4 && n.getMinutes() === 0 && minCount > 60) location.reload(); // günde bir tazelenir
   }
