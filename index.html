@@ -10,32 +10,35 @@
 /*
 VOICE: sakin, gece boyunca açık kalan bir ev saati; az renk, bol boşluk
 IDEA: mutfak duvarındaki iyi bir saat + gazete köşesi
-PICTURE: dev saat ve anlık hava; altında haftalık şerit
-COLOUR and TYPE: koyu grafit zemin, kırık beyaz yazı, tek sıcak vurgu (kayısı); Inter Tight ince + Manrope
+PICTURE: dev saat ve anlık hava; sağda aile fotoğrafı ve haftalık takvim
+COLOUR and TYPE: sıcak espresso zemin, krem yazı, kayısı ve bal vurgular; Inter Tight ince + Manrope
 LAYOUT: yalnızca yatay ekran; üstte saat | hava, ortada 7 gün, altta geri sayım | söz
 */
 /* ====== AYARLAR (kodda buradan değiştirebilirsin) ====== */
 :root{
-  --bg:#0f1113; --ink:#eeece6; --mute:#8d9196; --line:rgba(255,255,255,.08);
-  --accent:#ffb27a;
+  --bg:#1e1712; --ink:#f7ede1; --mute:#b5a190; --line:rgba(255,214,180,.12);
+  --accent:#ffa96e; --gold:#f2cc8f; --rain:#a7cbe0;
 }
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;cursor:default;user-select:none}
-#wrap{height:100%;padding:4vh 3.5vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.46fr);gap:3vw;transition:transform 3s ease}
+body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),radial-gradient(90% 80% at 100% 100%,#33231a 0%,transparent 60%),var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;cursor:default;user-select:none}
+#wrap{height:100%;padding:3vh 3.5vw 4vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.46fr);grid-template-rows:auto minmax(0,1fr);column-gap:3vw;row-gap:2.2vh;transition:transform 3s ease}
+.home{grid-column:1/-1;display:flex;align-items:center;gap:.5em;font-weight:600;font-size:clamp(16px,2.8vh,28px);letter-spacing:.08em;color:var(--gold)}
+.home .em{letter-spacing:0;font-size:1.1em}
+.photo{width:100%;height:30vh;object-fit:cover;object-position:50% 30%;border-radius:14px;display:block;margin-bottom:2.4vh;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .main{display:grid;grid-template-rows:auto auto auto;align-content:space-between;gap:3vh;min-height:0}
-.cal{border-left:1px solid var(--line);padding-left:2.6vw;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.cal{padding-left:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 #cal{display:grid;grid-template-rows:repeat(7,auto);flex:1;align-content:space-between}
-.cd{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:1vw;padding:1.3vh 0;border-top:1px solid var(--line);align-items:baseline}
+.cd{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:1vw;padding:.9vh 0;border-top:1px solid var(--line);align-items:baseline}
 .cd:first-child{border-top:0}
 .cd .dl{font-size:clamp(12px,1.9vh,18px);font-weight:600;color:var(--mute);white-space:nowrap}
 .cd .dl span{font-weight:400}
 .cd.today .dl{color:var(--accent)}
 .cd.past{opacity:.38}
 .cd ul{list-style:none;padding:0;display:grid;gap:.6vh}
-.cd li{font-size:clamp(13px,2.1vh,20px);line-height:1.25}
+.cd li{font-size:clamp(13px,1.9vh,19px);line-height:1.25}
 .cd li b{font-weight:600;color:var(--mute)}
-.cd li i{font-style:normal;color:#8fc3ec;margin-right:.45em;font-variant-numeric:tabular-nums}
+.cd li i{font-style:normal;color:var(--gold);margin-right:.45em;font-variant-numeric:tabular-nums}
 .cd li.oz{color:var(--accent);font-weight:600}
 .cd li.none{color:var(--mute);opacity:.6}
 .num{font-family:"Inter Tight",Manrope,sans-serif;font-variant-numeric:tabular-nums}
@@ -67,7 +70,7 @@ body{background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,
 .day svg{width:clamp(23.4px,5.1vh,49.9px);height:clamp(23.4px,5.1vh,49.9px)}
 .day .hl{font-size:clamp(12px,2.2vh,21.1px)}
 .day .hl span{color:var(--mute)}
-.day .rp{font-size:clamp(12px,1.4vh,13.3px);color:#8fc3ec;min-height:1.3em}
+.day .rp{font-size:clamp(12px,1.4vh,13.3px);color:var(--rain);min-height:1.3em}
 
 /* alt */
 .bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0;min-height:0}
@@ -96,6 +99,7 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
 </head>
 <body>
 <div id="wrap">
+ <header class="home"><span class="em">🏠</span>MÜK</header>
  <div class="main">
   <div class="top">
     <div>
@@ -124,6 +128,7 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
   </div>
  </div>
  <aside class="cal">
+  <img class="photo" src="foto.jpg" alt="" onerror="this.remove()">
   <h2>Bu hafta</h2>
   <div id="cal"></div>
  </aside>
@@ -141,40 +146,30 @@ const TRIPS = [
 ];
 const DIM_START = 23, DIM_END = 7;   // bu saatler arasında ekran loşlaşır
 const DIM_LEVEL = 0.68;               // 0 = hiç, 1 = tamamen karanlık
-const QUOTE_MIN = 10;                 // söz kaç dakikada bir değişsin
-
+// Kitaplardan sözler (hepsi 1929 öncesi eserler). Her gün bir tane.
 const QUOTES = [
-  ['Dün akıllıydım, dünyayı değiştirmek istedim. Bugün bilgeyim, kendimi değiştiriyorum.','Mevlânâ'],
-  ['Ya olduğun gibi görün, ya göründüğün gibi ol.','Mevlânâ'],
-  ['Ne olursan ol, yine gel.','Mevlânâ'],
-  ['Gelin tanış olalım, işi kolay kılalım; sevelim, sevilelim, dünya kimseye kalmaz.','Yunus Emre'],
-  ['Söz ola kese savaşı, söz ola kestire başı.','Yunus Emre'],
-  ['Eline, beline, diline sahip ol.','Hacı Bektaş-ı Veli'],
-  ['Hayatta en hakiki mürşit ilimdir.','Mustafa Kemal Atatürk'],
-  ['Yurtta sulh, cihanda sulh.','Mustafa Kemal Atatürk'],
-  ['Her şey başkasınındır; yalnızca zaman bizimdir.','Seneca'],
-  ['Yaşamayı ertelemek, hayatın en büyük kaybıdır.','Seneca'],
-  ['Mutlu bir hayat için çok az şey gerekir; hepsi senin içinde, düşünme biçimindedir.','Marcus Aurelius'],
-  ['Hayatımız, düşüncelerimizin eseridir.','Marcus Aurelius'],
-  ['İnsanları olaylar değil, olaylar hakkındaki düşünceleri üzer.','Epiktetos'],
-  ['Zengin olan çok şeye sahip olan değil, sahip olduğundan keyif alandır.','Epikuros'],
-  ['Bin millik yolculuk tek bir adımla başlar.','Lao Tzu'],
-  ['Ne kadar yavaş gittiğin önemli değil, yeter ki durma.','Konfüçyüs'],
-  ['Sorgulanmamış bir hayat yaşanmaya değmez.','Sokrates'],
-  ['Aynı nehirde iki kez yıkanılmaz.','Herakleitos'],
-  ['Mutluluk, kendine yetebilmektir.','Aristoteles'],
-  ['Kendini bil.','Delfi Tapınağı'],
-  ['Dünya bir kitaptır; seyahat etmeyen yalnızca bir sayfasını okur.','Augustinus'],
-  ['Seyahat; önyargının, bağnazlığın ve dar görüşlülüğün amansız düşmanıdır.','Mark Twain'],
-  ['Yolculuk, zihnimizi başkalarının zihnine sürtüp parlatmaktır.','Montaigne'],
-  ['Sadeleştir, sadeleştir.','Henry David Thoreau'],
-  ['Bir kahvenin kırk yıl hatırı vardır.','Atasözü'],
-  ['Gönül ne kahve ister ne kahvehane; gönül sohbet ister, kahve bahane.','Atasözü'],
-  ['Damlaya damlaya göl olur.','Atasözü'],
-  ['Sabır acıdır, meyvesi tatlıdır.','Atasözü'],
-  ['Bin bilsen de bir bilene danış.','Atasözü'],
-  ['Gezen kurt aç kalmaz.','Atasözü'],
-  ['Az olsun, öz olsun.','Atasözü']
+  ['Ev gibisi yoktur.','Oz Büyücüsü','L. Frank Baum'],
+  ['Çocuklarınız sizin çocuklarınız değildir; onlar Hayat’ın kendine duyduğu özlemin çocuklarıdır.','Ermiş','Halil Cibran'],
+  ['Çalışmak, görünür kılınmış sevgidir.','Ermiş','Halil Cibran'],
+  ['Yarının henüz hiçbir hatası olmaması ne güzel, değil mi?','Yeşil Evin Anne’si','L. M. Montgomery'],
+  ['Fırtınalardan korkmuyorum; gemimi yönetmeyi öğreniyorum.','Küçük Kadınlar','Louisa May Alcott'],
+  ['Dünden söz etmenin anlamı yok, çünkü o zaman başka biriydim.','Alice Harikalar Diyarında','Lewis Carroll'],
+  ['Nereye gitmek istediğini bilmiyorsan, hangi yoldan gittiğin fark etmez.','Alice Harikalar Diyarında','Lewis Carroll'],
+  ['Çok okuyan ve çok gezen, çok görür ve çok bilir.','Don Kişot','Cervantes'],
+  ['Sevmek ya da sevmiş olmak; bu yeter.','Sefiller','Victor Hugo'],
+  ['En güçlü iki savaşçı sabır ve zamandır.','Savaş ve Barış','Lev Tolstoy'],
+  ['Bütün mutlu aileler birbirine benzer.','Anna Karenina','Lev Tolstoy'],
+  ['Güzellik dünyayı kurtaracak.','Budala','Dostoyevski'],
+  ['Hayatı, hayatın anlamından bile çok sevmelisin.','Karamazov Kardeşler','Dostoyevski'],
+  ['Bilgi aktarılabilir, ama bilgelik aktarılamaz.','Siddhartha','Hermann Hesse'],
+  ['Her şeyden önce kendine karşı dürüst ol.','Hamlet','Shakespeare'],
+  ['Ben bir kuş değilim ve hiçbir ağ beni tutamaz.','Jane Eyre','Charlotte Brontë'],
+  ['Dünyanın bir yarısı, öbür yarısının keyiflerini anlayamaz.','Emma','Jane Austen'],
+  ['Uçabileceğinden şüphe ettiğin an, uçma yeteneğini kaybedersin.','Peter Pan','J. M. Barrie'],
+  ['Ormana, bilinçli yaşamak için gittim.','Walden','Henry David Thoreau'],
+  ['Dün geçti gitti; bugün yeni şeyler söylemek gerek.','Mesnevi','Mevlânâ'],
+  ['Seyahat; önyargının ve dar görüşlülüğün amansız düşmanıdır.','Masumlar Yurt Dışında','Mark Twain'],
+  ['Kendi bahçemizi yetiştirmeliyiz.','Candide','Voltaire']
 ];
 
 const $ = id => document.getElementById(id);
@@ -202,7 +197,7 @@ function icon(kind, night){
     case 'partly': return w((night ? '<path class="ic-sun" stroke="currentColor" d="M26 8a12 12 0 1 0 10 18 10 10 0 0 1-10-18z"/>' : SUN(24,22,7)) + `<path d="${CLOUD}" transform="translate(4,4)" fill="var(--bg)"/>`);
     case 'cloud': return w(`<path d="${CLOUD}"/>`);
     case 'fog': return w('<path d="M12 24h40M8 32h48M14 40h36M20 48h24"/>');
-    case 'rain': return w(cloudUp + '<path d="M24 46l-3 8M34 46l-3 8M44 46l-3 8" stroke="#8fc3ec"/>');
+    case 'rain': return w(cloudUp + '<path d="M24 46l-3 8M34 46l-3 8M44 46l-3 8" stroke="var(--rain)"/>');
     case 'snow': return w(cloudUp + '<g fill="#cfe6f7" stroke="none"><circle cx="23" cy="49" r="2.4"/><circle cx="33" cy="54" r="2.4"/><circle cx="43" cy="49" r="2.4"/></g>');
     case 'storm': return w(cloudUp + '<path class="ic-sun" stroke="currentColor" d="M35 40l-6 10h8l-5 10"/>');
   }
@@ -278,23 +273,8 @@ async function loadWeather(){
   }
 }
 
-/* ---------- ay evresi ---------- */
-function moon(date){
-  const P = 29.530588853, ref = Date.UTC(2000,0,6,18,14);
-  let age = ((date.getTime() - ref) / 864e5) % P; if (age < 0) age += P;
-  const p = age / P, illum = (1 - Math.cos(2*Math.PI*p)) / 2;
-  const names = ['Yeni Ay','Büyüyen hilal','İlk dördün','Büyüyen şişkin ay','Dolunay','Küçülen şişkin ay','Son dördün','Küçülen hilal'];
-  const name = names[Math.floor((p*8) + 0.5) % 8];
-  const r = 20, k = Math.cos(2*Math.PI*p), rx = (r*Math.abs(k)).toFixed(2), wax = p < 0.5;
-  const outer = wax ? 1 : 0, term = wax ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
-  const lit = illum < 0.01 ? '' : illum > 0.99 ? `<circle r="${r}" fill="#f3eedf"/>` :
-    `<path fill="#f3eedf" d="M0 ${-r}A${r} ${r} 0 0 ${outer} 0 ${r}A${rx} ${r} 0 0 ${term} 0 ${-r}z"/>`;
-  return {name, illum, svg:`<svg viewBox="-24 -24 48 48" aria-hidden="true"><circle r="${r}" fill="#2a2d31"/>${lit}</svg>`};
-}
 function renderSky(n){
-  const m = moon(n);
-  $('sky').innerHTML = `${m.svg}<span><b>${esc(m.name)}</b> · %${Math.round(m.illum*100)} aydınlık</span>`
-    + (sunTimes ? `<span>Gün doğumu <b class="num">${esc(sunTimes.rise)}</b> · Gün batımı <b class="num">${esc(sunTimes.set)}</b></span>` : '');
+  $('sky').innerHTML = (sunTimes ? `<span>Gün doğumu <b class="num">${esc(sunTimes.rise)}</b> · Gün batımı <b class="num">${esc(sunTimes.set)}</b></span>` : '');
 }
 
 /* ---------- geri sayım ---------- */
@@ -312,11 +292,11 @@ function renderTrips(n){
 }
 
 /* ---------- günün sözü ---------- */
-let qi = Math.floor(Math.random() * QUOTES.length);
-function showQuote(first){
-  const box = $('qbox'), set = () => { $('quote').textContent = '“' + QUOTES[qi][0] + '”'; $('qby').textContent = QUOTES[qi][1]; box.classList.remove('out'); };
-  if (first) return set();
-  box.classList.add('out'); setTimeout(() => { qi = (qi + 1) % QUOTES.length; set(); }, 1300);
+function showQuote(n){
+  const day = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5);
+  const q = QUOTES[day % QUOTES.length];
+  $('quote').textContent = '“' + q[0] + '”';
+  $('qby').textContent = q[1] + ' · ' + q[2];
 }
 
 /* ---------- gece loş modu ---------- */
@@ -347,18 +327,16 @@ function tick(){
     lastDay = n.getDate();
     $('wd').textContent = n.toLocaleDateString('tr-TR',{weekday:'long'});
     $('dt').textContent = n.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
-    renderTrips(n); renderSky(n); renderWeek(); renderCal();
+    renderTrips(n); renderSky(n); renderWeek(); renderCal(); showQuote(n);
   }
   if (n.getMinutes() !== lastMin){
     lastMin = n.getMinutes(); minCount++;
     updateDim(n);
-    if (minCount > 1 && minCount % QUOTE_MIN === 0) showQuote(false);
     if (minCount % 30 === 0) loadWeather();
     if (n.getHours() === 4 && n.getMinutes() === 0 && minCount > 60) location.reload(); // günde bir tazelenir
   }
 }
 renderWeather(store.get('wx'));
-showQuote(true);
 tick();
 loadWeather();
 setInterval(tick, 1000);
