@@ -10,7 +10,7 @@
 /*
 VOICE: sakin, gece boyunca açık kalan bir ev saati; az renk, bol boşluk
 IDEA: mutfak duvarındaki iyi bir saat + gazete köşesi
-PICTURE: dev saat ve anlık hava; sağda aile fotoğrafı ve haftalık takvim
+PICTURE: dev saat ve anlık hava; sağda haftalık takvim
 COLOUR and TYPE: sıcak espresso zemin, krem yazı, kayısı ve bal vurgular; Inter Tight ince + Manrope
 LAYOUT: yalnızca yatay ekran; üstte saat | hava, ortada 7 gün, altta geri sayım | söz
 */
@@ -25,20 +25,21 @@ body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),ra
 #wrap{height:100%;padding:3vh 3.5vw 4vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.46fr);grid-template-rows:auto minmax(0,1fr);column-gap:3vw;row-gap:2.2vh;transition:transform 3s ease}
 .home{grid-column:1/-1;display:flex;align-items:center;gap:.5em;font-weight:600;font-size:clamp(16px,2.8vh,28px);letter-spacing:.08em;color:var(--gold)}
 .home .em{letter-spacing:0;font-size:1.1em}
-.photo{width:100%;height:30vh;object-fit:cover;object-position:50% 30%;border-radius:14px;display:block;margin-bottom:2.4vh;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .main{display:grid;grid-template-rows:auto auto auto;align-content:space-between;gap:3vh;min-height:0}
-.cal{padding-left:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.cal{border-left:1px solid var(--line);padding-left:2.6vw;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 #cal{display:grid;grid-template-rows:repeat(7,auto);flex:1;align-content:space-between}
-.cd{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:1vw;padding:.9vh 0;border-top:1px solid var(--line);align-items:baseline}
+.cd{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:1vw;padding:1.3vh 0;border-top:1px solid var(--line);align-items:baseline}
 .cd:first-child{border-top:0}
 .cd .dl{font-size:clamp(12px,1.9vh,18px);font-weight:600;color:var(--mute);white-space:nowrap}
 .cd .dl span{font-weight:400}
 .cd.today .dl{color:var(--accent)}
 .cd.past{opacity:.38}
 .cd ul{list-style:none;padding:0;display:grid;gap:.6vh}
-.cd li{font-size:clamp(13px,1.9vh,19px);line-height:1.25}
+.cd li{display:flex;align-items:baseline;gap:.6em;font-size:clamp(13px,2.1vh,20px);line-height:1.25}
 .cd li b{font-weight:600;color:var(--mute)}
-.cd li i{font-style:normal;color:var(--gold);margin-right:.45em;font-variant-numeric:tabular-nums}
+.cd li .tx{min-width:0}
+.cd li .ar{color:var(--mute);margin:0 .3em}
+.cd li i{font-style:normal;color:var(--gold);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cd li.oz{color:var(--accent);font-weight:600}
 .cd li.none{color:var(--mute);opacity:.6}
 .num{font-family:"Inter Tight",Manrope,sans-serif;font-variant-numeric:tabular-nums}
@@ -128,7 +129,6 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
   </div>
  </div>
  <aside class="cal">
-  <img class="photo" src="foto.jpg" alt="" onerror="this.remove()">
   <h2>Bu hafta</h2>
   <div id="cal"></div>
  </aside>
@@ -243,7 +243,7 @@ function renderCal(){
     const dt = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i), key = ymd(dt);
     const cls = dt < today ? ' past' : (+dt === +today ? ' today' : '');
     const dl = +dt === +today ? 'Bugün' : dt.toLocaleDateString('tr-TR',{weekday:'short'});
-    const evs = (T[key] || []).map(e => `<li class="${e.ozel ? 'oz' : ''}">${e.saat ? `<i>${esc(e.saat)}</i>` : ''}${e.kim ? `<b>${esc(e.kim)}</b> ` : ''}${esc(e.ne || '')}${e.ozel ? ' 🎉' : ''}</li>`).join('') || '<li class="none">—</li>';
+    const evs = (T[key] || []).map(e => `<li class="${e.ozel ? 'oz' : ''}"><span class="tx">${e.kim ? `<b>${esc(e.kim)}</b><span class="ar">→</span>` : ''}${esc(e.ne || '')}${e.ozel ? ' 🎉' : ''}</span>${e.saat ? `<i>${esc(e.saat)}</i>` : ''}</li>`).join('') || '<li class="none">—</li>';
     return `<div class="cd${cls}"><div class="dl">${esc(dl)} <span class="num">${dt.getDate()}</span></div><ul>${evs}</ul></div>`;
   }).join('');
 }
