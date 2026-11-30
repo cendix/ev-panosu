@@ -44,13 +44,20 @@ body{background:var(--bg);color:var(--ink);font:500 16px/1.45 Manrope,system-ui,
 
 /* hafta */
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.day{padding:1.8vh .6vw;text-align:center;display:grid;justify-items:center;gap:.6vh}
+.day{padding:1.6vh .7vw;text-align:center;display:grid;justify-items:center;align-content:start;gap:.5vh}
 .day+.day{border-left:1px solid var(--line)}
 .day .dn{font-size:clamp(12px,1.7vh,16.4px);color:var(--mute);font-weight:600}
 .day.today .dn{color:var(--accent)}
+.day .dn span{font-weight:400}
 .day svg{width:clamp(23.4px,5.1vh,49.9px);height:clamp(23.4px,5.1vh,49.9px)}
 .day .hl{font-size:clamp(12px,2.2vh,21.1px)}
 .day .hl span{color:var(--mute)}
+.evs{list-style:none;padding:1.2vh 0 0;margin:.4vh 0 0;border-top:1px solid var(--line);width:100%;display:grid;gap:.9vh;text-align:left;align-self:start}
+.evs:empty{border-top-color:transparent}
+.evs li{font-size:clamp(12px,1.8vh,17px);line-height:1.25;color:var(--ink)}
+.evs li b{font-weight:600;color:var(--mute)}
+.evs li i{font-style:normal;display:block;color:#8fc3ec;font-size:.9em}
+.evs li.oz{color:var(--accent);font-weight:600}
 .day .rp{font-size:clamp(12px,1.4vh,13.3px);color:#8fc3ec;min-height:1.3em}
 
 /* alt */
@@ -108,6 +115,7 @@ h2{font-size:clamp(12px,1.5vh,14px);font-weight:600;color:var(--mute);margin-bot
 </div>
 <div id="dim"></div>
 
+<script src="takvim.js"></script>
 <script>
 {
 /* ====== AYARLAR ====== */
@@ -199,7 +207,25 @@ function wx(code){
 }
 
 /* ---------- hava durumu ---------- */
-let sunTimes = null;
+let sunTimes = null, lastWx = null;
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+function renderWeek(){
+  const n = new Date(), T = window.TAKVIM || {}, dd = lastWx && lastWx.daily;
+  const days = Array.from({length:7}, (_,i) => new Date(n.getFullYear(), n.getMonth(), n.getDate() + i));
+  $('week').innerHTML = days.map((dt,i) => {
+    const key = ymd(dt), wi = dd ? dd.time.indexOf(key) : -1;
+    const dn = i === 0 ? 'Bugün' : dt.toLocaleDateString('tr-TR',{weekday:'short'});
+    let w = '';
+    if (wi >= 0){
+      const p = dd.precipitation_probability_max[wi];
+      w = `${icon(wx(dd.weather_code[wi])[1], false)}
+        <div class="hl num">${Math.round(dd.temperature_2m_max[wi])}° <span>${Math.round(dd.temperature_2m_min[wi])}°</span></div>
+        <div class="rp num">${p >= 20 ? '%' + p + ' yağış' : ''}</div>`;
+    }
+    const evs = (T[key] || []).map(e => `<li class="${e.ozel ? 'oz' : ''}">${e.saat ? `<i class="num">${esc(e.saat)}</i>` : ''}${e.kim ? `<b>${esc(e.kim)}</b> ` : ''}${esc(e.ne || '')}${e.ozel ? ' 🎉' : ''}</li>`).join('');
+    return `<div class="day${i===0?' today':''}"><div class="dn">${esc(dn)} <span class="num">${dt.getDate()}</span></div>${w}<ul class="evs">${evs}</ul></div>`;
+  }).join('');
+}
 function renderWeather(d){
   if (!d || !d.current) return;
   const c = d.current, [label, kind] = wx(c.weather_code);
@@ -208,13 +234,7 @@ function renderWeather(d){
   $('desc').textContent = label;
   const dd = d.daily;
   $('wxmeta').textContent = `${CITY.name} · En yüksek ${Math.round(dd.temperature_2m_max[0])}° · En düşük ${Math.round(dd.temperature_2m_min[0])}° · Hissedilen ${Math.round(c.apparent_temperature)}° · Nem %${c.relative_humidity_2m} · Rüzgâr ${Math.round(c.wind_speed_10m)} km/s`;
-  $('week').innerHTML = dd.time.map((t,i) => {
-    const dn = i === 0 ? 'Bugün' : new Date(t + 'T12:00:00').toLocaleDateString('tr-TR',{weekday:'short'});
-    const p = dd.precipitation_probability_max[i];
-    return `<div class="day${i===0?' today':''}"><div class="dn">${esc(dn)}</div>${icon(wx(dd.weather_code[i])[1], false)}
-      <div class="hl num">${Math.round(dd.temperature_2m_max[i])}° <span>${Math.round(dd.temperature_2m_min[i])}°</span></div>
-      <div class="rp num">${p >= 20 ? '%' + p + ' yağış' : ''}</div></div>`;
-  }).join('');
+  lastWx = d; renderWeek();
   sunTimes = {rise: String(dd.sunrise[0]).slice(11,16), set: String(dd.sunset[0]).slice(11,16)};
   renderSky(new Date());
 }
@@ -301,7 +321,7 @@ function tick(){
     lastDay = n.getDate();
     $('wd').textContent = n.toLocaleDateString('tr-TR',{weekday:'long'});
     $('dt').textContent = n.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
-    renderTrips(n); renderSky(n);
+    renderTrips(n); renderSky(n); renderWeek();
   }
   if (n.getMinutes() !== lastMin){
     lastMin = n.getMinutes(); minCount++;
