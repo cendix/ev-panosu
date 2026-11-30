@@ -1,0 +1,42 @@
+name: Piyasa verisi (Euro, çeyrek altın)
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # yarım saatte bir
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fx:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fiyatları çek ve veri dalına yaz
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          curl -sf -A "Mozilla/5.0 (ev-panosu)" https://finans.truncgil.com/v4/today.json -o today.json
+          mkdir pub
+          python3 - <<'PY'
+          import json
+          d = json.load(open('today.json'))
+          def num(v):
+              if isinstance(v, (int, float)): return float(v)
+              s = str(v).replace('%', '').strip()
+              if ',' in s: s = s.replace('.', '').replace(',', '.')
+              return float(s)
+          out = {
+              'eur': num(d['EUR']['Selling']), 'eurCh': num(d['EUR'].get('Change', 0)),
+              'gold': num(d['CEYREKALTIN']['Selling']), 'goldCh': num(d['CEYREKALTIN'].get('Change', 0)),
+              'updated': d.get('Update_Date')
+          }
+          json.dump(out, open('pub/fx.json', 'w'))
+          print(out)
+          PY
+          cd pub
+          git init -q -b veri
+          git add fx.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Piyasa verisi"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" veri
