@@ -339,13 +339,13 @@ function renderFx(f){
 }
 async function loadFx(){
   let f = {};
+  // GitHub Action yarım saatte bir Truncgil'den çekip 'veri' dalına yazıyor
   try{
-    const j = await (await fetch('https://finans.truncgil.com/v4/today.json')).json();
-    if (j.EUR) { f.eur = +j.EUR.Selling; f.eurCh = +j.EUR.Change; }
-    if (j.CEYREKALTIN) { f.gold = +j.CEYREKALTIN.Selling; f.goldCh = +j.CEYREKALTIN.Change; }
+    const j = await (await fetch('https://raw.githubusercontent.com/cendix/ev-panosu/veri/fx.json?t=' + Date.now())).json();
+    f = {eur:j.eur, eurCh:j.eurCh, gold:j.gold, goldCh:j.goldCh};
   }catch(e){}
-  if (f.eur == null){
-    try{ const j = await (await fetch('https://api.frankfurter.app/latest?from=EUR&to=TRY')).json(); f.eur = j.rates.TRY; }catch(e){}
+  if (f.eur == null){   // yedek: yalnızca Euro
+    try{ const j = await (await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json')).json(); f.eur = j.eur.try; }catch(e){}
   }
   if (f.eur != null || f.gold != null){ store.set('fx', f); renderFx(f); }
   else renderFx(store.get('fx'));
