@@ -384,6 +384,15 @@ setInterval(() => {
   $('wrap').style.transform = `translate(${rx}px,${ry}px)`;
 }, 4 * 60000);
 
+/* ---------- takvim tazeleme (önbelleği atlayarak) ---------- */
+function loadCal(){
+  const sc = document.createElement('script');
+  sc.src = 'takvim.js?t=' + Date.now();
+  sc.onload = () => { renderCal(); sc.remove(); };
+  sc.onerror = () => sc.remove();
+  document.body.appendChild(sc);
+}
+
 /* ---------- ana döngü ---------- */
 let lastDay = -1, lastMin = -1, minCount = 0;
 function tick(){
@@ -398,6 +407,7 @@ function tick(){
   if (n.getMinutes() !== lastMin){
     lastMin = n.getMinutes(); minCount++;
     updateDim(n);
+    if (minCount % 5 === 0) loadCal();
     if (minCount % 30 === 0){ loadWeather(); loadFx(); }
     if (n.getHours() === 4 && n.getMinutes() === 0 && minCount > 60) location.reload(); // günde bir tazelenir
   }
@@ -406,6 +416,7 @@ renderWeather(store.get('wx'));
 tick();
 loadWeather();
 loadFx();
+loadCal();
 setInterval(tick, 1000);
 }
 </script>
