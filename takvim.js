@@ -15,7 +15,7 @@ window.TAKVIM = {
   ],
   '2026-12-11': [
     { kim: 'Merve', ne: 'Pilates', saat: '11:30' },
-    { ne: 'Eda ♥' }
+    { ne: 'Eda ♥', saat: '16:00' }
   ],
   '2026-12-12': [],
   '2026-12-13': [
