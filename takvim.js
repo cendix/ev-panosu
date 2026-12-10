@@ -1,25 +1,25 @@
 // Haftalık takvim. Her gün: { kim, ne, saat, ozel }
 // ozel: true olanlar vurgulu ve 🎉 ile gösterilir.
 window.TAKVIM = {
-  '2026-11-30': [
-    { ne: 'Kerem 6 aylık!', ozel: true },
-    { kim: 'Merve', ne: 'Spor', saat: '17:15' },
-    { kim: 'Umur', ne: 'Yoya' }
-  ],
-  '2026-12-01': [
-    { kim: 'Kero', ne: 'Doktor', saat: '11:30' }
-  ],
-  '2026-12-02': [
-    { kim: 'Umur', ne: 'Eminönü' },
-    { kim: 'Merve', ne: 'Ebru', saat: '19:00' }
-  ],
-  '2026-12-03': [
-    { kim: 'Umur', ne: 'Yoya' },
+  '2026-12-07': [
     { ne: 'Tekirdağ' }
   ],
-  '2026-12-04': [],
-  '2026-12-05': [
-    { kim: 'Umur', ne: 'Nürnberg', ozel: true }
+  '2026-12-08': [
+    { ne: 'Tekirdağ' }
   ],
-  '2026-12-06': []
+  '2026-12-09': [
+    { ne: 'Home sweet home ^.^' }
+  ],
+  '2026-12-10': [
+    { kim: 'Umur', ne: 'Yoya' }
+  ],
+  '2026-12-11': [
+    { kim: 'Merve', ne: 'Pilates', saat: '11:30' },
+    { ne: 'Eda ♥' }
+  ],
+  '2026-12-12': [],
+  '2026-12-13': [
+    { kim: 'Merve', ne: 'Kahvaltı', saat: '11:00' },
+    { kim: 'Umur', ne: 'Halı saha', saat: '21:00' }
+  ]
 };
