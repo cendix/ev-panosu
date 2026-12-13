@@ -17,7 +17,20 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
-          curl -sf -A "Mozilla/5.0 (ev-panosu)" https://finans.truncgil.com/v4/today.json -o today.json
+          # Truncgil bazen bağlantıyı yarıda kesiyor; birkaç kez dene, olmazsa
+          # eski veriyi bırakıp hatasız çık (panoda son fiyat görünmeye devam eder)
+          ok=0
+          for i in 1 2 3 4 5; do
+            if curl -sf --http1.1 --max-time 30 -A "Mozilla/5.0 (ev-panosu)" https://finans.truncgil.com/v4/today.json -o today.json \
+               && python3 -c "import json; d=json.load(open('today.json')); d['EUR']; d['USD']; d['CEYREKALTIN']"; then
+              ok=1; break
+            fi
+            echo "Deneme $i başarısız, 20 sn sonra tekrar"; sleep 20
+          done
+          if [ "$ok" != 1 ]; then
+            echo "::warning::Truncgil'e ulaşılamadı, önceki veri korunuyor"
+            exit 0
+          fi
           mkdir pub
           python3 - <<'PY'
           import json
