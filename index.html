@@ -44,6 +44,8 @@ body{background:radial-gradient(120% 90% at 0% 0%,#3a2619 0%,transparent 60%),ra
 .cd li .ar{color:var(--mute);margin:0 .3em}
 .cd li i{font-style:normal;color:var(--gold);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cd li.oz{color:var(--accent);font-weight:600}
+.cd li.alt{padding-left:1.1em;font-size:clamp(12px,1.9vh,18px)}
+.cd li.alt::before{content:'•';color:var(--accent);margin-left:-.9em;margin-right:.1em}
 .cd li.none{color:var(--mute);opacity:.6}
 .num{font-family:"Inter Tight",Manrope,sans-serif;font-variant-numeric:tabular-nums}
 .mute{color:var(--mute)}
@@ -269,7 +271,7 @@ function renderCal(){
     const dt = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i), key = ymd(dt);
     const cls = dt < today ? ' past' : (+dt === +today ? ' today' : '');
     const dl = +dt === +today ? 'Bugün' : dt.toLocaleDateString('tr-TR',{weekday:'short'});
-    const evs = (T[key] || []).map(e => `<li class="${e.ozel ? 'oz' : ''}"><span class="tx">${e.kim ? `<b>${esc(e.kim)}</b><span class="ar">→</span>` : ''}${esc(e.ne || '')}${e.ozel ? ' 🎉' : ''}</span>${e.saat ? `<i>${esc(e.saat)}</i>` : ''}</li>`).join('') || '<li class="none">—</li>';
+    const evs = (T[key] || []).map(e => `<li class="${e.ozel ? 'oz' : ''}${e.alt ? ' alt' : ''}"><span class="tx">${e.kim ? `<b>${esc(e.kim)}</b><span class="ar">→</span>` : ''}${esc(e.ne || '')}${e.ozel ? ' 🎉' : ''}</span>${e.saat ? `<i>${esc(e.saat)}</i>` : ''}</li>`).join('') || '<li class="none">—</li>';
     return `<div class="cd${cls}"><div class="dl">${esc(dl)} <span class="num">${dt.getDate()}</span></div><ul>${evs}</ul></div>`;
   }).join('');
 }
