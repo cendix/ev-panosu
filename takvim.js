@@ -7,8 +7,7 @@ window.TAKVIM = {
   ],
   '2026-12-15': [],
   '2026-12-16': [
-    { kim: 'Merve', ne: 'Pilates 🧘‍♀️', saat: '12:30' },
-    { kim: 'Umur', ne: 'Halı saha? ⚽' }
+    { kim: 'Merve', ne: 'Pilates 🧘‍♀️', saat: '12:30' }
   ],
   '2026-12-17': [
     { kim: 'Umur', ne: 'Yoya 🎮' }
@@ -23,7 +22,6 @@ window.TAKVIM = {
     { kim: 'Akşam', ne: 'Burak & Serhan 🍺', alt: true }
   ],
   '2026-12-20': [
-    { kim: 'Umur', ne: 'SPA 💆' },
-    { kim: 'Umur', ne: 'Halı saha ⚽', saat: '21:00' }
+    { kim: 'Umur', ne: 'SPA 💆' }
   ]
 };
