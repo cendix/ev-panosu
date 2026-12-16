@@ -14,7 +14,8 @@ window.TAKVIM = {
   ],
   '2026-12-18': [
     { kim: 'Umur', ne: 'Eminönü ⛴️' },
-    { ne: 'Murat & Ayşegül 🎁' }
+    { ne: 'Murat & Ayşegül 🎁' },
+    { kim: 'Merve', ne: 'Pilates 🧘‍♀️', saat: '16:30' }
   ],
   '2026-12-19': [
     { ne: 'Umiş\'in doğum günü ♥', ozel: true },
