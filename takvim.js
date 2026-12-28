@@ -14,7 +14,7 @@ window.TAKVIM = {
     { ne: 'Kerem 7 aylık!', ozel: true }
   ],
   '2026-12-31': [
-    { ne: 'Yılbaşı', ozel: true }
+    { ne: 'Yılbaşı 🎄🎅', ozel: true }
   ],
   '2027-01-01': [
     { ne: 'Kahvaltı 🍳' }
