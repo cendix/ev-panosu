@@ -2,21 +2,27 @@
 // ozel: true olanlar vurgulu ve 🎉 ile gösterilir.
 // alt: true olanlar bir üstteki satırın alt maddesi olarak girintili gösterilir.
 window.TAKVIM = {
-  '2026-12-21': [
-    { kim: 'Umur', ne: 'Yoya 🎮' }
+  '2026-12-28': [
+    { kim: 'Umur', ne: 'Yoya 🎮' },
+    { kim: 'Umur', ne: 'ICC ❤️' }
   ],
-  '2026-12-22': [],
-  '2026-12-23': [],
-  '2026-12-24': [
-    { kim: 'Umur', ne: 'Boğaziçi sınav 📝' }
+  '2026-12-29': [
+    { kim: 'Merve', ne: 'İş 💼', saat: '13:00-17:00' }
   ],
-  '2026-12-25': [
-    { kim: 'Merve', ne: 'Pilates 🧘‍♀️', saat: '11:30' },
-    { kim: 'Merve', ne: 'İş 💼', saat: '15:00-17:00' },
-    { kim: 'Umur', ne: 'Burak (Draft)' }
+  '2026-12-30': [
+    { kim: 'Merve', ne: 'İş 💼', saat: '11:30-14:30' },
+    { ne: 'Kerem 7 aylık!', ozel: true }
   ],
-  '2026-12-26': [],
-  '2026-12-27': [
+  '2026-12-31': [
+    { ne: 'Yılbaşı', ozel: true }
+  ],
+  '2027-01-01': [
+    { ne: 'Kahvaltı 🍳' }
+  ],
+  '2027-01-02': [
+    { ne: "Ata'nın doğum günü 🎂" }
+  ],
+  '2027-01-03': [
     { kim: 'Umur', ne: 'Halı saha ⚽', saat: '21:00' }
   ]
 };
