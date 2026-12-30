@@ -24,6 +24,7 @@ window.TAKVIM = {
     { ne: "Ata'nın doğum günü 🎂" }
   ],
   '2027-01-03': [
+    { ne: 'Cimri 🐙' },
     { kim: 'Umur', ne: 'Halı saha ⚽', saat: '21:00' }
   ]
 };
